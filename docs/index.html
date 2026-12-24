@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Usa il controller Google Stadia come gamepad Xbox 360 su Windows 10 e 11, senza WSL.">
+  <meta name="color-scheme" content="light">
+  <title>Stadia X Windows Native</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Navigazione principale">
+      <a class="brand" href="#main">Stadia X</a>
+      <div class="nav-links">
+        <a href="#installazione">Installazione</a>
+        <a href="#componenti">Componenti</a>
+        <a href="https://github.com/jkid92/Stadia-X-Windows-Native">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="titolo">
+      <div class="wrap hero-inner">
+        <img class="controller" src="controller.png" width="2048" height="1024" alt="Controller Google Stadia bianco con pulsanti ABXY">
+        <div class="hero-copy">
+          <p class="eyebrow">Windows 10 / 11 &middot; 64 bit</p>
+          <h1 id="titolo">Stadia X<br><span>Windows Native</span></h1>
+          <p class="lead">Usa il tuo controller Stadia come un gamepad Xbox 360, direttamente su Windows. Senza WSL.</p>
+          <a class="download" href="https://github.com/jkid92/Stadia-X-Windows-Native/releases/latest">Scarica l'ultima versione</a>
+        </div>
+      </div>
+    </section>
+    <section class="band quick" id="installazione" aria-labelledby="primi-passi">
+      <div class="wrap">
+        <h2 id="primi-passi">Primi passi</h2>
+        <ol class="steps">
+          <li><h3>Installa</h3><p>Apri il file <code>Setup.exe</code> dalla release. Windows pu&ograve; chiedere l'autorizzazione per i driver e, quando necessario, un riavvio.</p></li>
+          <li><h3>Collega</h3><p>Metti il controller in modalit&agrave; di associazione Bluetooth, apri Stadia X e premi <strong>Avvia</strong>.</p></li>
+          <li><h3>Verifica</h3><p>In <strong>Mappatura + test</strong> controlla i tasti fisici, il segnale del bridge e l'uscita Xbox rilevata da Windows.</p></li>
+        </ol>
+        <a href="https://github.com/jkid92/Stadia-X-Windows-Native/blob/main/README-WINDOWS-NATIVE.md">Guida completa</a>
+      </div>
+    </section>
+    <section class="band features" aria-labelledby="controller">
+      <div class="wrap">
+        <h2 id="controller">I tuoi controller su Windows</h2>
+        <dl class="facts">
+          <div><dt>Fino a quattro controller</dt><dd>Posizioni P1&ndash;P4, profili e mappature salvate.</dd></div>
+          <div><dt>Un solo input per gioco</dt><dd>Il dispositivo fisico viene nascosto quando il bridge espone quello virtuale.</dd></div>
+          <div><dt>Batteria e vibrazione</dt><dd>Overlay batteria e regolazione della vibrazione per controller. La disponibilit&agrave; dipende da firmware e Bluetooth.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="band credits" id="componenti" aria-labelledby="credits-title">
+      <div class="wrap">
+        <h2 id="credits-title">Origini e componenti</h2>
+        <p>Un grazie a <a href="https://github.com/offvault/Stadia-X">offvault e ai contributori di Stadia X</a>, da cui &egrave; nato questo progetto. Windows Native ha ora un repository dedicato. La <a href="https://github.com/jkid92/Stadia-XYZ/releases/tag/v0.5.41">versione WSL storica</a> resta disponibile su Stadia-XYZ.</p>
+        <dl class="components">
+          <div><dt>Interfaccia</dt><dd><a href="https://dotnet.microsoft.com/">.NET 10</a> e <a href="https://github.com/dotnet/winforms">Windows Forms</a></dd></div>
+          <div><dt>Controller fisico</dt><dd><a href="https://www.nuget.org/packages/HidSharp/2.6.4">HidSharp 2.6.4</a>, <a href="https://github.com/nefarius/HidHide">HidHide 1.5.230</a> e API <a href="https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/bluetooth-low-energy-overview">Bluetooth LE di Windows</a></dd></div>
+          <div><dt>Controller virtuale</dt><dd><a href="https://github.com/Alia5/VIIPER">VIIPER 0.10.1</a>, <a href="https://www.nuget.org/packages/Viiper.Client/0.10.1">Viiper.Client 0.10.1</a> e <a href="https://github.com/vadimgrn/usbip-win2">usbip-win2 0.9.8.0</a></dd></div>
+          <div><dt>Test e mappatura</dt><dd><a href="https://learn.microsoft.com/en-us/windows/win32/xinput/xinput-game-controller-apis-portal">XInput</a>, <a href="https://github.com/libsdl-org/SDL">SDL2 2.32.10</a> e <a href="https://github.com/gabomdq/SDL_GameControllerDB">SDL_GameControllerDB</a>; <a href="https://github.com/moonlight-stream/moonlight-qt">Moonlight Qt</a> come riferimento.</dd></div>
+          <div><dt>Installer</dt><dd><a href="https://jrsoftware.org/isinfo.php">Inno Setup</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Stadia X Windows Native</span>
+      <div class="nav-links">
+        <a href="https://github.com/jkid92/Stadia-X-Windows-Native/blob/main/LICENSE.txt">Licenza</a>
+        <a href="https://github.com/jkid92/Stadia-X-Windows-Native/blob/main/assets/ATTRIBUTION.md">Crediti</a>
+        <a href="https://github.com/jkid92/Stadia-X-Windows-Native/issues">Supporto</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

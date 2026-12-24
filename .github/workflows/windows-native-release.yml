@@ -2,15 +2,7 @@ name: Build Stadia X Windows Native
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: "Optional unified Windows package version"
-        required: false
-        type: string
   push:
-    branches:
-      - windows-native
-      - windows-native-experiment
     tags:
       - "windows-native-v*"
 
@@ -47,26 +39,13 @@ jobs:
         id: package_version
         shell: pwsh
         run: |
-          $version = "${{ github.event.inputs.version }}"
-          $releaseTag = ""
-          if ([string]::IsNullOrWhiteSpace($version)) {
-            $refName = "${{ github.ref_name }}"
-            if ($refName -like "windows-native-v*") {
-              $version = $refName -replace '^windows-native-', ''
-              $releaseTag = $refName
-            }
+          $version = (Get-Content VERSION.txt -Raw).Trim()
+          if ($version -notmatch '^v\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?$') {
+            throw "Invalid package version: $version"
           }
-          if ([string]::IsNullOrWhiteSpace($version) -and (Test-Path VERSION.txt)) {
-            $baseVersion = (Get-Content VERSION.txt -Raw).Trim()
-            if (-not [string]::IsNullOrWhiteSpace($baseVersion)) {
-              $version = "$baseVersion-windows-native.${{ github.run_number }}"
-            }
-          }
-          if ([string]::IsNullOrWhiteSpace($version)) {
-            $version = "windows-native-${{ github.run_number }}"
-          }
-          if ([string]::IsNullOrWhiteSpace($releaseTag)) {
-            $releaseTag = "windows-native-$version"
+          $releaseTag = "windows-native-$version"
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne $releaseTag) {
+            throw "Tag must match VERSION.txt: expected $releaseTag"
           }
           "version=$version" >> $env:GITHUB_OUTPUT
           "release_tag=$releaseTag" >> $env:GITHUB_OUTPUT
@@ -106,7 +85,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish Windows Native GitHub release
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -122,16 +101,11 @@ jobs:
             throw "No Windows Native release assets found under dist/."
           }
 
-          gh release view $tag --repo "${{ github.repository }}" *> $null
-          if ($LASTEXITCODE -eq 0) {
-            $ghArgs = @("release", "upload", $tag) + $assets + @("--repo", "${{ github.repository }}", "--clobber")
-            & gh @ghArgs
+          $notes = "Windows Native release. See the [project introduction](https://jkid92.github.io/Stadia-X-Windows-Native/) and the [README](https://github.com/jkid92/Stadia-X-Windows-Native) for setup, credits and component links. Upstream project: [offvault/Stadia-X](https://github.com/offvault/Stadia-X)."
+          $ghArgs = @("release", "create", $tag) + $assets + @("--repo", "${{ github.repository }}", "--verify-tag", "--title", $title, "--notes", $notes)
+          if ("${{ steps.package_version.outputs.version }}" -match "-") {
+            $ghArgs += "--prerelease"
           } else {
-            $ghArgs = @("release", "create", $tag) + $assets + @("--repo", "${{ github.repository }}", "--target", "${{ github.sha }}", "--title", $title, "--generate-notes")
-            if ("${{ steps.package_version.outputs.version }}" -match "-") {
-              $ghArgs += "--prerelease"
-            } else {
-              $ghArgs += "--latest"
-            }
-            & gh @ghArgs
+            $ghArgs += "--latest"
           }
+          & gh @ghArgs

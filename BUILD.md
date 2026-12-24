@@ -1,6 +1,6 @@
 # Build and Release
 
-Stadia X has one active Windows line. The application reads Stadia HID input directly, creates Xbox 360 devices through VIIPER and usbip-win2, and uses HidHide to prevent duplicate physical input. The historical Linux/WSL and previous Windows generations remain available only in earlier GitHub releases.
+This repository builds Stadia X Windows Native only. The application reads Stadia HID input directly, creates Xbox 360 devices through VIIPER and usbip-win2, and uses HidHide to prevent duplicate physical input. Historical WSL and Windows packages remain available in [Stadia-XYZ](https://github.com/jkid92/Stadia-XYZ/releases).
 
 ## Requirements
 
@@ -16,7 +16,7 @@ The published application is self-contained; end users do not need to install .N
 
 ```powershell
 dotnet build .\src\StadiaX.ControlCenter\StadiaX.ControlCenter.csproj -c Release
-.\build\Build-CSharpControlCenter.ps1 -CopyToRoot
+.\build\Build-CSharpControlCenter.ps1 -CopyToRoot -IncludeSdlReference
 ```
 
 The second command publishes the self-contained runtime as `StadiaX.exe` in the repository root.
@@ -45,8 +45,8 @@ The smoke test creates a real virtual Xbox 360 device, sends a short test state,
 ## Package
 
 ```powershell
-.\build\Package-WindowsNative.ps1 -Version v0.9.3-experimental
-.\build\Build-WindowsNativeInstaller.ps1 -Version v0.9.3-experimental
+.\build\Package-WindowsNative.ps1 -Version v0.9.7
+.\build\Build-WindowsNativeInstaller.ps1 -Version v0.9.7
 ```
 
 The ZIP, setup executable, and SHA-256 files are written under `dist/`.
@@ -56,8 +56,8 @@ The ZIP, setup executable, and SHA-256 files are written under `dist/`.
 `.github/workflows/windows-native-release.yml` publishes the .NET 10 self-contained application and builds the Windows package. Tags matching `windows-native-v*` create a GitHub release.
 
 ```powershell
-git tag windows-native-v0.9.3
-git push origin windows-native-v0.9.3
+git tag -a windows-native-v0.9.7 -m "Stadia X Windows Native v0.9.7"
+git push origin windows-native-v0.9.7
 ```
 
 Do not create a tag until the runtime self-test, VIIPER smoke test, package test, and installer test all pass.

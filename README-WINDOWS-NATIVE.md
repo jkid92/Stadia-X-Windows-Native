@@ -2,6 +2,8 @@
 
 This package is the stable Windows Native edition of Stadia X. It does not use WSL, usbipd, BlueZ, or the Linux bridge. The former experimental Windows Native and HID Lab packages are consolidated here.
 
+The [Windows Native repository](https://github.com/jkid92/Stadia-X-Windows-Native) is the home for downloads and support. This edition builds on [offvault/Stadia-X](https://github.com/offvault/Stadia-X), with thanks to its contributors. Component notices are included in the package.
+
 Stadia X reads Stadia controller HID input directly from Windows, hides the physical controller through HidHide, and exposes a virtual Xbox 360 controller through VIIPER and usbip-win2. Games therefore receive one clean input stream instead of duplicated presses.
 
 The current line separates BLE discovery, HID input, controller state and mapping from the virtual-gamepad bus. It includes modern Windows Bluetooth LE discovery with a Win32 fallback, direct BLE battery fallback, precise analog-stick visualization, persistent per-controller vibration controls, stable P1-P4 ordering profiles, native Assistant/Capture macros, automatic multi-controller slot expansion, and Windows-only repair and diagnostics. VIIPER runs as a private local process and creates the Xbox 360 devices through the signed usbip-win2 driver. Legacy WSL bridge commands are disabled.

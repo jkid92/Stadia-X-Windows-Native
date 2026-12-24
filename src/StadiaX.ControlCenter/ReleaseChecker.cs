@@ -8,7 +8,7 @@ internal sealed record ReleaseInfo(string Tag, string Url, DateTimeOffset? Publi
 
 internal sealed class ReleaseChecker
 {
-    private static readonly Uri ReleasesUri = new("https://api.github.com/repos/jkid92/Stadia-XYZ/releases?per_page=30");
+    private static readonly Uri ReleasesUri = new("https://api.github.com/repos/jkid92/Stadia-X-Windows-Native/releases?per_page=30");
 
     public async Task<ReleaseInfo> GetLatestAsync(CancellationToken cancellationToken = default)
     {
