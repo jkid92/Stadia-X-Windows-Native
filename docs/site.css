@@ -82,11 +82,11 @@ h3, dt { font-weight: 750; font-size: 17px; }
 footer { background: var(--dark); color: white; }
 .foot { padding-block: 23px; }
 
-@media (max-width: 1050px) {
+@media (max-width: 1140px) {
   .hero-copy { max-width: 420px; }
   h1 { font-size: 51px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .hero-inner { display: flex; align-items: flex-start; flex-direction: column-reverse; min-height: auto; padding-block: 35px 0; }
   .controller { position: relative; z-index: auto; top: auto; right: auto; transform: none; width: min(520px, 100%); display: block; margin: 20px auto 10px; }
   .hero-copy { max-width: 100%; }
