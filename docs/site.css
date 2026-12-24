@@ -28,7 +28,7 @@ a:focus-visible { outline: 3px solid #ec8b58; outline-offset: 4px; }
 .brand { font-size: 19px; font-weight: 750; text-decoration: none; }
 .nav-links a { font-size: 14px; }
 
-.hero { background: var(--dark); color: white; }
+.hero { background: var(--dark); color: white; overflow: clip; }
 .hero-inner {
   position: relative;
   isolation: isolate;
@@ -47,7 +47,7 @@ a:focus-visible { outline: 3px solid #ec8b58; outline-offset: 4px; }
   transform: translateY(-45%);
   filter: drop-shadow(0 16px 21px #0e1a15);
 }
-.hero-copy { max-width: 485px; }
+.hero-copy { max-width: 530px; }
 .eyebrow { color: var(--mint); font-weight: 650; font-size: 14px; margin-bottom: 12px; }
 h1 { font-size: 62px; font-weight: 800; line-height: 1.02; }
 h1 span { color: var(--mint); }

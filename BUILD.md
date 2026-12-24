@@ -60,4 +60,4 @@ git tag -a windows-native-v0.9.7 -m "Stadia X Windows Native v0.9.7"
 git push origin windows-native-v0.9.7
 ```
 
-Do not create a tag until the runtime self-test, VIIPER smoke test, package test, and installer test all pass.
+Do not create a tag until the runtime self-test, VIIPER smoke test, package test, and installer test all pass. A manual run on a branch builds artifacts only; a manual run on a matching tag can publish that tag's release if it does not already exist.
